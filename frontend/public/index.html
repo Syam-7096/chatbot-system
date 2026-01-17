@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Widget</title>
+  <link rel="stylesheet" href="./css/chat.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Chat Widget -->
+  <div class="chat-widget">
+    <!-- Toggle Button -->
+    <button class="chat-toggle" id="chatToggle">
+      <i class="fas fa-comment-dots"></i>
+      <span class="chat-badge" id="notificationBadge">0</span>
+    </button>
+
+    <!-- Chat Window -->
+    <div class="chat-container" id="chatWindow">
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="chat-agent">
+          <div class="agent-avatar">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div class="agent-info">
+            <h3>Customer Support</h3>
+            <p class="agent-status">
+              <span class="status-dot online"></span>
+              Online • Replies in a few minutes
+            </p>
+          </div>
+        </div>
+        <button class="chat-close" id="closeChat">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Messages Area -->
+      <div class="chat-messages" id="messagesContainer">
+        <!-- Welcome Message -->
+        <div class="message-wrapper">
+          <div class="message agent">
+            <span class="message-text">Hello there! 👋</span>
+            <span class="message-time">Just now</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="chat-input">
+        <div class="input-wrapper">
+          <textarea 
+            id="messageInput" 
+            placeholder="Type your message..."
+            rows="1"
+          ></textarea>
+          <button id="sendBtn" class="send-button">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="chat-hint">
+          <i class="fas fa-info-circle"></i>
+          Press Enter to send, Shift+Enter for new line
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socket.IO -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./js/chat.js"></script>
+</body>
+</html>

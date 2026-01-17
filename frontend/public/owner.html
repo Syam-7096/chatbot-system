@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | Live Chat</title>
+    <link rel="stylesheet" href="./css/owner.css">
+    <!-- Add Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <h1>Chat Dashboard</h1>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h3 id="active-chats">0</h3>
+                        <p>Active Chats</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3 id="pending-chats">0</h3>
+                        <p>Total Chats</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filters">
+                <h3>Filters</h3>
+                <button class="filter-btn active" data-filter="all">All Chats</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="resolved">Resolved</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search conversations...">
+                </div>
+                <div class="user-menu">
+                    <span>Admin</span>
+                    <a href="/logout" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Chat List -->
+                <section class="chat-list-section">
+                    <div class="section-header">
+                        <h2>Conversations</h2>
+                        <button class="refresh-btn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="chat-list" id="chatList">
+                        <!-- Chats will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Chat Area -->
+                <section class="chat-area" id="chatArea">
+                    <div class="chat-placeholder">
+                        <i class="fas fa-comment-alt"></i>
+                        <h3>Select a conversation</h3>
+                        <p>Choose a chat from the list to start messaging</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ADD SOCKET.IO CLIENT -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./js/owner.js"></script>
+</body>
+</html>
